@@ -59,6 +59,8 @@ int main(void){
     }
   }
 
+  free(nums);
+
   printf("%d -- ", max1);
   printf("%d -- ", max2);
   printf("%d -- ", max3);
