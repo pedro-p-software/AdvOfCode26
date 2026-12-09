@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdlib.h>
 
 int main(void){
 
@@ -8,18 +9,13 @@ int main(void){
   int max2 = 0;
   int max3 = 0;
 
-  int nums[1000];
 
-  for(int j = 0; j < 1000; j++){
-    if(scanf("%d", &nums[j]) != 1){
-      break;
-    }
+ while(scanf("%d", &val) == 1){   
+   i++;
   }
- // while(scanf("%d", &val) == 1){   
-   // i++;
-    //}
 
   int times[i];
+  int *nums = calloc(i, sizeof(int));
 
   for(int j = 0; j < i; j++){
     times[j] = 1;
