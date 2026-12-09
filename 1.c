@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdbool.h>
 
 int main(void){
 
@@ -8,22 +9,24 @@ int main(void){
   int max1 = 0;
   int max2 = 0;
   int max3 = 0;
-  
+  bool copy = true; 
   int *times, *nums;
 
  while(scanf("%d", &val) == 1){   
+    free(nums);
+    nums = realloc(nums,  i * sizeof(int));
     nums[i] = val;
     i++;
   }
-
-  //times = calloc(i, sizeof(int));
-
-  //nums = calloc(i, sizeof(int));
-  // ainda preciso preencher *nums
+  times = calloc(i, sizeof(int));
 
   for(int j = 0; j< i; j++){
-    if (scanf("%d", nums[j+1]) == 1){
-      int k = j;
+      
+      for (int k = j; copy == true; k++){
+        if (scanf("%d", nums[k+1]) == 1){
+          if(nums[k] == nums[k+1]){
+          times[k - (k-j)]++;
+      }
       // comparar cada digito com o seguinte, se for igual, +1 pra aquele indice no times.
       // dps, retornar o maior indice no nums pra fazer a multiplicação.
     }
