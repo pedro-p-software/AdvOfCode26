@@ -8,40 +8,42 @@ int main(void){
   int max1 = 0;
   int max2 = 0;
   int max3 = 0;
-
+  
+  int *times, *nums;
 
  while(scanf("%d", &val) == 1){   
-   i++;
+    nums[i] = val;
+    i++;
   }
 
-  int times[i];
-  int *nums = calloc(i, sizeof(int));
+  //times = calloc(i, sizeof(int));
 
-  for(int j = 0; j < i; j++){
-    times[j] = 1;
-  }
-  
-  
+  //nums = calloc(i, sizeof(int));
+  // ainda preciso preencher *nums
 
-  for(int j = 0; j < i; j++){
-    if(nums[j] < i){
-      times[nums[j]]++;
+  for(int j = 0; j< i; j++){
+    if (scanf("%d", nums[j+1]) == 1){
+      int k = j;
+      // comparar cada digito com o seguinte, se for igual, +1 pra aquele indice no times.
+      // dps, retornar o maior indice no nums pra fazer a multiplicação.
     }
+   
   }
+
 
   for(int j = 0; j< i; j++){
     int current = times[j];
-    
+
     if(current > max1){
 
       max1 = current;
 
     }
   }
-  
+
   for(int j = 0; j< i; j++){
     int current = times[j];
-    
+
     if(current > max2 && current != max1){
 
       max2 = current;
