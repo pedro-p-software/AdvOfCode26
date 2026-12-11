@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdbool.h>
@@ -9,19 +10,27 @@ int main(void){
   int max1 = 0;
   int max2 = 0;
   int max3 = 0;
-  bool copy = true; 
-  int *times, *nums;
+  bool copy = true;
 
- while(scanf("%d", &val) == 1){   
-    free(nums);
-    nums = realloc(nums,  i * sizeof(int));
+  struct intArray{
+    size_t size;
+    int* items;
+
+  };
+
+  int *times, *nums;
+  struct intArray n = (struct intArray) {.size = 1, .items = NULL};
+
+  while(scanf("%d", &val) == 1){
+
+    nums = realloc(nums, i * sizeof(int));
     nums[i] = val;
     i++;
   }
   times = calloc(i, sizeof(int));
 
   for(int j = 0; j< i; j++){
-      
+
       for (int k = j; copy == true; k++){
         if (scanf("%d", nums[k+1]) == 1){
           if(nums[k] == nums[k+1]){
@@ -64,9 +73,8 @@ int main(void){
     }
   }
 
-  free(nums);
-
   printf("%d -- ", max1);
   printf("%d -- ", max2);
   printf("%d -- ", max3);
-}
+  free(nums);
+  }}
