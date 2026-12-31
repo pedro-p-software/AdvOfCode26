@@ -1,108 +1,99 @@
-#include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <stdbool.h>
+#include <wchar.h>
 
-int main(void){
+int main() {
 
-  int val;
-  int i = 0;
-  int max1 = 0;
-  int max2 = 0;
-  int max3 = 0;
-  bool copy = true;
+  int val = 0;
+  int iPtrSize = 1;
+  int *iPtr = malloc(iPtrSize * sizeof(int));
+  int iterator = 0;
 
-  struct intArray{
-    size_t size;
-    int* items;
+  typedef struct {
+    int value;
+    int times;
+  } Repeats;
 
-  };
+  while (scanf("%d", &val) == 1) {
+    if (iPtrSize == iterator) {
+      iPtrSize *= 2;
 
-  int *times;
-  int *nums = malloc(1 * sizeof(int));
-  if (!times) return 1;
-  if (!nums) return 1;
+      int *temp = realloc(iPtr, iPtrSize * sizeof(int));
 
-  struct intArray n = (struct intArray) {
-    .size = n.size, .items = nums
-  };
-
-  while(scanf("%d", &val) == 1){
-
-    if(i == n.size ){
-      //dobra o tamanho
-      int newSize = n.size *2;
-
-      // realoca os dados para um pointer temporario
-      int* temp = realloc(n.items, newSize * sizeof(int));
-
-      // caso a alocação falhe, encerra
-      if (!temp){
-        free(n.items);
-        printf("Failure to allocate new pointer");
+      if (!temp) {
+        printf("Couldnt allocate pointer\n");
         return 1;
-      } 
-      
-      //caso nao falhe, aponta os novos declara os novos itens e tamanhos
-      //como apontamento de nums
-      n.items = temp;
-      n.size = newSize;
-      
-    }
-    n.items[i] = val;
-
-    i++;
-  }
-
-  times = calloc(i, sizeof(int));
-
-  for(int j = 0; j< i; j++){
-
-      for (int k = j; copy == true; k++){
-        if (scanf("%d", nums[k+1]) == 1){
-          if(nums[k] == nums[k+1]){
-          times[k - (k-j)]++;
       }
-      // comparar cada digito com o seguinte, se for igual, +1 pra aquele indice no times.
-      // dps, retornar o maior indice no nums pra fazer a multiplicação.
+
+      iPtr = realloc(temp, iPtrSize * sizeof(int));
+      free(temp);
     }
-   
+
+    iPtr[iterator] = val;
+    iterator++;
   }
 
+  Repeats repeats[iPtrSize];
+  int diffNumsFound = 0;
 
-  for(int j = 0; j< i; j++){
-    int current = times[j];
-
-    if(current > max1){
-
-      max1 = current;
-
-    }
+  // preenche os valores do struct com os da lista
+  for (int i = 0; i < iPtrSize; i++) {
+    repeats[i].value = iPtr[i];
   }
 
-  for(int j = 0; j< i; j++){
-    int current = times[j];
-
-    if(current > max2 && current != max1){
-
-      max2 = current;
-
-    }
+  // preenche as vezes que os numeros aparecem com 0
+  for (int i = 0; i < iPtrSize; i++) {
+    repeats[i].times = 0;
   }
-  
-  for(int j = 0; j< i; j++){
-    int current = times[j];
-    
-    if(current > max3 && current != max1 && current != max2){
 
-      max3 = current;
+  // compara ambos e aumenta as vezes que aparecem de acordo
+  for (int i = 0; i < iPtrSize; i++) {
+    for (int j = 0; j < iPtrSize; j++) {
 
+      if (repeats[i].value == iPtr[j]) {
+        repeats[i].times++;
+      }
     }
   }
 
-  printf("Array size: %zu", n.size);
-  printf("%d -- ", max1);
-  printf("%d -- ", max2);
-  printf("%d -- ", max3);
-  free(nums);
-  }}
+  int max1 = 0, max2 = 0, max3 = 0; // vezes que repetem
+  int num1 = 0, num2 = 0, num3 = 0; // numeros
+
+  for (int i = 0; i < iPtrSize; i++) {
+    int value = repeats[i].value;
+    int times = repeats[i].times;
+
+    // pula numeros que ja tao no top 3
+    if ((max1 > 0 && value == num1) || (max2 > 0 && value == num2) ||
+        (max3 > 0 && value == num3)) {
+      continue;
+    }
+
+    if (times > max1) {
+      max3 = max2;
+      num3 = num2;
+      max2 = max1;
+      num2 = num1;
+      max1 = times;
+      num1 = value;
+
+    } else if (times > max2) {
+      max3 = max2;
+      num3 = num2;
+      max2 = times;
+      num2 = value;
+
+    } else if (times > max3) {
+      max3 = times;
+      num3 = value;
+    }
+  }
+
+  printf("Produto dos 3 que mais se repetem: %d", num1 * num2 * num3);
+  // printa o array todo
+  for (int i = 0; i < iPtrSize; i++) {
+    printf("[%d] ", iPtr[i]);
+  }
+  free(iPtr);
+  return 0;
+}
