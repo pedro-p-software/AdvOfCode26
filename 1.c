@@ -88,11 +88,6 @@ int main() {
   }
 
   printf("Produto dos 3 que mais se repetem: %d\n", num1 * num2 * num3);
-  // printa o array todo
-  printf("Array: \n");
-  for (int i = 0; i < iPtrSize; i++) {
-    printf("[%d] ", iPtr[i]);
-  }
   free(iPtr);
   return 0;
 }
