@@ -1,6 +1,5 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <wchar.h>
 
 int main() {
 
@@ -16,7 +15,7 @@ int main() {
 
   while (scanf("%d", &val) == 1) {
     if (iPtrSize == iterator) {
-      iPtrSize *= 2;
+      iPtrSize += 1;
 
       int *temp = realloc(iPtr, iPtrSize * sizeof(int));
 
@@ -26,7 +25,6 @@ int main() {
       }
 
       iPtr = realloc(temp, iPtrSize * sizeof(int));
-      free(temp);
     }
 
     iPtr[iterator] = val;
@@ -57,7 +55,7 @@ int main() {
   }
 
   int max1 = 0, max2 = 0, max3 = 0; // vezes que repetem
-  int num1 = 0, num2 = 0, num3 = 0; // numeros
+  int num1 = 1, num2 = 1, num3 = 1; // numeros
 
   for (int i = 0; i < iPtrSize; i++) {
     int value = repeats[i].value;
@@ -89,8 +87,9 @@ int main() {
     }
   }
 
-  printf("Produto dos 3 que mais se repetem: %d", num1 * num2 * num3);
+  printf("Produto dos 3 que mais se repetem: %d\n", num1 * num2 * num3);
   // printa o array todo
+  printf("Array: \n");
   for (int i = 0; i < iPtrSize; i++) {
     printf("[%d] ", iPtr[i]);
   }
